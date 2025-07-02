@@ -1,1 +1,4 @@
-
+[submodule "KernelSU"]
+	path = KernelSU
+	url = https://github.com/sukisu-ultra/sukisu-ultra
+	branch = susfs-main
