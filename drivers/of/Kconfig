@@ -78,6 +78,7 @@ config OF_RESOLVE
 
 config OF_SYMBOLS
 	bool "Include device tree symbols"
+	default y
 	help
 	  Loading a device tree overlay dynamically can require the base
 	  device tree symbols to be present.
