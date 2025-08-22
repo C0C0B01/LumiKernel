@@ -1,6 +1,6 @@
 #
 # Automatically generated file; DO NOT EDIT.
-# Linux/arm64 6.1.146 Kernel Configuration
+# Linux/arm64 6.1.148 Kernel Configuration
 #
 CONFIG_CC_VERSION_TEXT="ClangBuiltLinux clang version 20.1.8 (https://github.com/llvm/llvm-project.git 87f0227cb60147a26a1eeb4fb06e3b505e9c7261)"
 CONFIG_GCC_VERSION=0
@@ -8336,6 +8336,7 @@ CONFIG_INTEGRITY_AUDIT=y
 CONFIG_DEFAULT_SECURITY_SELINUX=y
 # CONFIG_DEFAULT_SECURITY_DAC is not set
 CONFIG_LSM="landlock,lockdown,yama,loadpin,safesetid,integrity,selinux,smack,tomoyo,apparmor,bpf"
+# CONFIG_KZT is not set
 
 #
 # Kernel hardening options
@@ -8360,6 +8361,11 @@ CONFIG_CC_HAS_RANDSTRUCT=y
 CONFIG_RANDSTRUCT_NONE=y
 # CONFIG_RANDSTRUCT_FULL is not set
 # end of Kernel hardening options
+
+# CONFIG_SECURITY_DEFEX is not set
+# CONFIG_GAF is not set
+# CONFIG_SECURITY_DSMS is not set
+# CONFIG_FIVE is not set
 # end of Security options
 
 CONFIG_CRYPTO=y

@@ -31,9 +31,9 @@
 #include <uapi/linux/mount.h>
 #include <linux/fs_context.h>
 #include <linux/shmem_fs.h>
-#include <linux/mnt_idmapping.h>
 #include <linux/delay.h>
 #include <linux/fslog.h>
+#include <linux/mnt_idmapping.h>
 #if defined(CONFIG_KSU_SUSFS_SUS_MOUNT) || defined(CONFIG_KSU_SUSFS_TRY_UMOUNT)
 #include <linux/susfs_def.h>
 #endif
@@ -2310,6 +2310,11 @@ struct vfsmount *clone_private_mount(const struct path *path)
 
 	if (!check_mnt(old_mnt))
 		goto invalid;
+
+	if (!ns_capable(old_mnt->mnt_ns->user_ns, CAP_SYS_ADMIN)) {
+		up_read(&namespace_sem);
+		return ERR_PTR(-EPERM);
+	}
 
 	if (has_locked_children(old_mnt, path->dentry))
 		goto invalid;
