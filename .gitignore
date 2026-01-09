@@ -174,3 +174,4 @@ all_kmi_symbols
 
 # Object directory
 out/
+kernel_build.log
