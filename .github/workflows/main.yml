@@ -36,7 +36,7 @@ jobs:
 
     - name: Clone Kernel
       run: |
-        git clone https://github.com/C0C0B01/kernel_build_script.git -b ${{ github.event.inputs.branch }}
+        git clone https://github.com/exynos1480/kernel_build_script.git -b ${{ github.event.inputs.branch }}
         cd kernel_build_script
         git submodule update --init --recursive
       shell: bash
@@ -89,7 +89,7 @@ jobs:
     - name: Package Kernel with AnyKernel3
       run: |
         cd AnyKernel3
-        zip -r9 "GlowingKernel-V4-${{ github.event.inputs.branch }}-CI.zip" * -x .git README.md
+        zip -r9 "LumiKernel-${{ github.event.inputs.branch }}-CI.zip" * -x .git README.md
       shell: bash
 
     - name: Upload Image artifact
